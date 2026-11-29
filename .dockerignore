@@ -1,0 +1,5 @@
+*
+!Dockerfile
+!server.py
+!mnist-8.onnx
+!MODEL-LICENSE
