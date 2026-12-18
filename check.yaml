@@ -26,8 +26,7 @@ extras:
   feature_database:
     enabled: true
     engine: redis
-    manifests: k8s/optional/features.yaml
-    deployment_patch: k8s/optional/features-patch.yaml
+    manifests: k8s/features.yaml
     secret: inference-db
     credential_keys: [REDIS_USERNAME, REDIS_PASSWORD]
     host: inference-features

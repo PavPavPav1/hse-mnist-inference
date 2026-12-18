@@ -29,7 +29,7 @@ for path in ("/v2", "/v2/health/live", "/v2/health/ready", base + "/ready",
              base + "/versions/" + version + "/ready"):
     request(path)
 meta = request(base)
-assert meta == request(base + "/versions/" + version + "")
+assert meta == request(base + "/versions/" + version)
 spec, = meta["inputs"]
 out, = meta["outputs"]
 pixels = math.prod(spec["shape"])
