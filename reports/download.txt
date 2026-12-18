@@ -1,0 +1,1 @@
+Downloaded and verified /models/mnist-8.onnx

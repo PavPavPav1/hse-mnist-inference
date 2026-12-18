@@ -27,7 +27,7 @@ jobs:
           curl -fsS --retry 30 --retry-all-errors --retry-delay 1 http://localhost:8080/v2/health/ready
           mkdir -p reports
           python3 verify.py http://localhost:8080 --requests 10000 --clients 8 | tee reports/load.txt
-          docker inspect -f 'uncompressed bytes={{.Size}}' "$IMAGE:hw2-v1" | tee reports/image-size.txt
+          docker inspect -f 'docker image inspect bytes={{.Size}}' "$IMAGE:hw2-v1" | tee reports/image-size.txt
           docker stop mnist
       - name: Create Kubernetes cluster and load tested images
         run: |
@@ -40,6 +40,8 @@ jobs:
           kubectl -n kube-system rollout status deployment/metrics-server --timeout=180s
       - name: Deploy and check Kubernetes, rollout, features and HPA
         run: |
+          # Test the candidate images loaded into kind, while delivery manifests pin released digests.
+          sed -i "s|image: $IMAGE.*|image: $IMAGE:hw2-v1|" k8s/deployment.yaml k8s/job.yaml
           bash scripts/deploy.sh inference-hw
           python3 scripts/check_k8s.py inference-hw --hpa | tee reports/kubernetes.txt
       - name: Collect diagnostics

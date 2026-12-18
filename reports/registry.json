@@ -1,0 +1,16 @@
+{
+  "hw2-v1": {
+    "image": "ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v1",
+    "digest": "sha256:2d940e518676890353ed75fee5e9a13412886a295daf8e1c1675978c6e9664f9",
+    "linux_amd64_compressed_layers_bytes": 82278099,
+    "anonymous_manifest_and_config_access": true,
+    "model_version": "1"
+  },
+  "hw2-v2": {
+    "image": "ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v2",
+    "digest": "sha256:8be523496c481e7f822ef86f90c745ab9024379e165c9a6d8b1c97fc5059f379",
+    "linux_amd64_compressed_layers_bytes": 82273625,
+    "anonymous_manifest_and_config_access": true,
+    "model_version": "2"
+  }
+}

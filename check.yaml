@@ -12,8 +12,8 @@ extras:
     report: LOAD-TEST.md
   rollout:
     enabled: true
-    image_v1: ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v1
-    image_v2: ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v2
+    image_v1: ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v1@sha256:2d940e518676890353ed75fee5e9a13412886a295daf8e1c1675978c6e9664f9
+    image_v2: ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v2@sha256:8be523496c481e7f822ef86f90c745ab9024379e165c9a6d8b1c97fc5059f379
     metadata_field: versions
     expected_v1: '1'
     expected_v2: '2'

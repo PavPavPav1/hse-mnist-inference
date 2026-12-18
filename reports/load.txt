@@ -1,0 +1,4 @@
+10000 successful requests, 8 clients, 64.35 s, 155.4 req/s
+p50: 51.64 ms
+p95: 64.84 ms
+p99: 71.85 ms

@@ -4,6 +4,8 @@
 
 Реализован базовый [Open Inference Protocol HTTP/JSON](https://github.com/kserve/open-inference-protocol/blob/main/specification/protocol/inference_rest.md). Бинарное расширение и gRPC не заявлены.
 
+Проверено [успешным CI-прогоном](https://github.com/PavPavPav1/hse-mnist-inference/actions/runs/50338764524): HTTP, Kubernetes, PVC, ConfigMap, rollout/rollback, временные credentials Redis, HPA 2 → 3 → 2. Зафиксированные результаты находятся в `reports/`. В Deployment и Job образы закреплены по digest; обе версии доступны анонимно в GHCR. Сжатые слои каждого образа занимают около 82.3 МБ.
+
 ## ДЗ1: публичный образ
 
 ```sh
@@ -67,7 +69,7 @@ kubectl -n "$NS" rollout status deployment/inference
 
 ## Дополнительные задания
 
-Обновление и откат: `bash scripts/rollout.sh "$NS" 2`, затем `kubectl -n "$NS" rollout undo deployment/inference` и `kubectl -n "$NS" rollout status deployment/inference`. В метаданных модели `versions` меняется с `["1"]` на `["2"]` и обратно. Версия зашита в образ; ConfigMap её не переопределяет.
+Обновление и откат (скрипт использует закреплённые digest обеих версий): `bash scripts/rollout.sh "$NS" 2`, затем `kubectl -n "$NS" rollout undo deployment/inference` и `kubectl -n "$NS" rollout status deployment/inference`. В метаданных модели `versions` меняется с `["1"]` на `["2"]` и обратно. Версия зашита в образ; ConfigMap её не переопределяет.
 
 HPA `inference` использует CPU, min=2, max=3, target=60% от request. Уменьшение имеет окно стабилизации 60 секунд; фактическое ожидание зависит также от усреднения CPU и цикла контроллера. Полная проверка (несколько минут):
 

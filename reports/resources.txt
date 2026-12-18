@@ -1,0 +1,23 @@
+NAME                                      READY   STATUS      RESTARTS   AGE     IP            NODE                         NOMINATED NODE   READINESS GATES
+pod/inference-5d44855b74-qzvbb            1/1     Running     0          2m24s   10.244.0.27   inference-hw-control-plane   <none>           <none>
+pod/inference-5d44855b74-rqbrb            1/1     Running     0          2m23s   10.244.0.28   inference-hw-control-plane   <none>           <none>
+pod/inference-5d44855b74-vx8n7            0/1     Completed   0          2m1s    10.244.0.32   inference-hw-control-plane   <none>           <none>
+pod/inference-features-6cbdf96f4f-v7j9r   1/1     Running     0          2m25s   10.244.0.26   inference-hw-control-plane   <none>           <none>
+pod/model-download-djxw8                  0/1     Completed   0          3m10s   10.244.0.8    inference-hw-control-plane   <none>           <none>
+
+NAME                                 READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                          SELECTOR
+deployment.apps/inference            2/2     2            2           3m1s   inference    ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v1   app=inference
+deployment.apps/inference-features   1/1     1            1           3m1s   redis        redis:7.4.2-alpine                              app=inference-features
+
+NAME                       STATUS     COMPLETIONS   DURATION   AGE     CONTAINERS   IMAGES                                          SELECTOR
+job.batch/model-download   Complete   1/1           10s        3m11s   download     ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v1   batch.kubernetes.io/controller-uid=46285891-cfaa-484b-80b0-029792cb6e53
+
+NAME                                            REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/inference   Deployment/inference   cpu: 2%/60%   2         3         3          3m1s
+
+NAME                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/inference-data   Bound    pvc-3ae3c3e0-3432-44c5-9154-64a4c628c940   64Mi       RWO            standard       <unset>                 3m11s   Filesystem
+
+NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE    SELECTOR
+service/inference            ClusterIP   10.96.101.203   <none>        8080/TCP   3m1s   app=inference
+service/inference-features   ClusterIP   10.96.246.44    <none>        6379/TCP   3m1s   app=inference-features

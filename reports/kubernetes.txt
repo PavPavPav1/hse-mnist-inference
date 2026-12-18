@@ -1,0 +1,21 @@
+secret/inference-db configured
+deployment.apps/inference-features unchanged
+service/inference-features unchanged
+deployment "inference-features" successfully rolled out
+deployment "inference" successfully rolled out
+OK
+DNS + inference OK
+pod "client-1797611646776376901" deleted from inference-hw namespace
+Inference on every replica OK
+Port-forward metadata + inference OK
+Pod recovery + persistent model without download OK
+ConfigMap rename OK
+pod "client-1797611659765411498" deleted from inference-hw namespace
+Update v2 OK
+pod "client-1797611670834159179" deleted from inference-hw namespace
+Rollback v1 OK
+pod "client-1797611675881064384" deleted from inference-hw namespace
+Redis feature change changes model scores OK
+HPA scale up to 3 OK
+HPA scale down to 2 OK
+All Kubernetes checks passed

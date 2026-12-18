@@ -18,7 +18,7 @@ spec:
         fsGroup: 65532
       containers:
         - name: download
-          image: ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v1
+          image: ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v1@sha256:2d940e518676890353ed75fee5e9a13412886a295daf8e1c1675978c6e9664f9
           imagePullPolicy: IfNotPresent
           command: [python, /app/download_model.py]
           envFrom:
