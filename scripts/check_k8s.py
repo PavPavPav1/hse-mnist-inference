@@ -1,5 +1,8 @@
 """Integration checks against the current kubectl context; namespace is explicit."""
 import argparse
+import base64
+import secrets
+import urllib.request
 import json
 from pathlib import Path
 import subprocess
@@ -35,6 +38,31 @@ body = json.loads(Path("examples/inference.json").read_text())
 wait_ready()
 assert int(json.loads(k("get", "deployment", "inference", "-o", "json"))["status"]["readyReplicas"]) >= 2
 print(remote(client + f"b={body!r}\nassert request('/v2/models/mnist/infer', b)['model_name']=='mnist'\nprint('DNS + inference OK')"))
+# Each replica must actually execute inference against its mounted model.
+pods = json.loads(k("get", "pods", "-l", "app=inference", "-o", "json"))["items"]
+for pod in pods:
+    code = client.replace("http://inference:8080", "http://127.0.0.1:8080") + f"b={body!r}\nassert request('/v2/models/mnist/infer',b)['model_name']=='mnist'"
+    k("exec", pod["metadata"]["name"], "--", "python", "-c", code)
+print("Inference on every replica OK")
+forward = subprocess.Popen(["kubectl", "-n", ns, "port-forward", "service/inference", "18353:8080"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+try:
+    for _ in range(60):
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:18353/v2/models/mnist", timeout=2) as response:
+                assert json.load(response)["name"] == "mnist"
+            req = urllib.request.Request("http://127.0.0.1:18353/v2/models/mnist/infer", json.dumps(body).encode(), {"Content-Type":"application/json"})
+            with urllib.request.urlopen(req, timeout=10) as response:
+                assert json.load(response)["model_name"] == "mnist"
+            print("Port-forward metadata + inference OK")
+            break
+        except OSError:
+            time.sleep(1)
+    else:
+        raise AssertionError("port-forward failed")
+finally:
+    forward.terminate()
+    forward.wait(timeout=10)
+
 # Prove file reuse: record inode, size, mtime and content checksum from mounted PVC.
 file_code = "import pathlib,hashlib,json; p=pathlib.Path('/models/mnist-8.onnx'); s=p.stat(); print(json.dumps([s.st_ino,s.st_size,s.st_mtime_ns,hashlib.sha256(p.read_bytes()).hexdigest()]))"
 before = k("exec", "deployment/inference", "--", "python", "-c", file_code)
@@ -58,6 +86,13 @@ wait_ready()
 print(remote(client + "assert request('/v2/models/mnist')['versions']==['1']; print('Rollback v1 OK')"))
 # Temporary credentials are stored only in Secret, shared by DB and inference.
 subprocess.run(["bash", "scripts/features.sh", ns], check=True)
+# Simulate grader-supplied temporary credentials and restart both clients/server.
+password = secrets.token_urlsafe(24)
+k("patch", "secret", "inference-db", "--type=merge", "-p", json.dumps({"data":{"REDIS_PASSWORD":base64.b64encode(password.encode()).decode()}}))
+k("rollout", "restart", "deployment/inference-features")
+k("rollout", "status", "deployment/inference-features", "--timeout=180s")
+k("rollout", "restart", "deployment/inference")
+wait_ready()
 feature_body = json.loads(Path("examples/inference-features.json").read_text())
 probe = client + f"b={feature_body!r}\nprint(json.dumps(request('/v2/models/mnist/infer', b)['outputs']))"
 def features(value):
