@@ -9,6 +9,7 @@ import urllib.request
 
 parser = argparse.ArgumentParser()
 parser.add_argument("url")
+parser.add_argument("--model", default="mnist")
 parser.add_argument("--requests", type=int, default=32)
 parser.add_argument("--clients", type=int, default=4)
 args = parser.parse_args()
@@ -21,12 +22,14 @@ def request(path, payload=None):
         return json.load(response)
 
 
-base = "/v2/models/mnist"
+base = "/v2/models/" + args.model
+meta = request(base)
+version = meta["versions"][0]
 for path in ("/v2", "/v2/health/live", "/v2/health/ready", base + "/ready",
-             base + "/versions/1/ready"):
+             base + "/versions/" + version + "/ready"):
     request(path)
 meta = request(base)
-assert meta == request(base + "/versions/1")
+assert meta == request(base + "/versions/" + version + "")
 spec, = meta["inputs"]
 out, = meta["outputs"]
 pixels = math.prod(spec["shape"])
@@ -46,7 +49,7 @@ def run(i):
 
 sample = [0.0] * pixels
 def predict(data):
-    return request(base + "/versions/1/infer", {"inputs": [{**spec, "data": data}]})["outputs"]
+    return request(base + "/versions/" + version + "/infer", {"inputs": [{**spec, "data": data}]})["outputs"]
 
 
 assert predict(sample) == predict([[[sample[i:i+28] for i in range(0, pixels, 28)]]])

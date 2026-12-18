@@ -1,0 +1,37 @@
+# Machine-readable submission settings; no course schema was supplied.
+transport: http
+port: 8080
+model_name: mnist
+request_path: examples/inference.json
+inference_path: /v2/models/mnist/infer
+metadata_path: /v2/models/mnist
+manifests: k8s/
+extras:
+  load_test:
+    enabled: true
+    report: LOAD-TEST.md
+  rollout:
+    enabled: true
+    image_v1: ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v1
+    image_v2: ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v2
+    metadata_field: versions
+    expected_v1: '1'
+    expected_v2: '2'
+  hpa:
+    enabled: true
+    name: inference
+    min_replicas: 2
+    max_replicas: 3
+    cpu_utilization: 60
+  feature_database:
+    enabled: true
+    engine: redis
+    manifests: k8s/optional/features.yaml
+    deployment_patch: k8s/optional/features-patch.yaml
+    secret: inference-db
+    credential_keys: [REDIS_USERNAME, REDIS_PASSWORD]
+    host: inference-features
+    port: 6379
+    request_path: examples/inference-features.json
+    feature_key: mnist:demo:bias
+    values_to_compare: ['0', '0.5']

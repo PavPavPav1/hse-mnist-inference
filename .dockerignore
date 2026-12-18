@@ -1,5 +1,8 @@
 *
 !Dockerfile
+!requirements.txt
 !server.py
+!download_model.py
 !mnist-8.onnx
 !MODEL-LICENSE
+!feature_db.py
