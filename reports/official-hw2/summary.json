@@ -1,0 +1,62 @@
+{
+  "user": "pavelesipenok",
+  "index": "1",
+  "run": "24ac1af84b0b1a0e1e5e2d61",
+  "started": "2026-12-25T15:40:03.684036Z",
+  "score": 13,
+  "max": 13,
+  "stage": "finished",
+  "checks": [
+    {
+      "test": "deployment",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "service",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "probes",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "pvc",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "config",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "update",
+      "points": 1,
+      "max": 1,
+      "status": "PASS"
+    },
+    {
+      "test": "database",
+      "points": 1,
+      "max": 1,
+      "status": "PASS"
+    },
+    {
+      "test": "hpa",
+      "points": 1,
+      "max": 1,
+      "status": "PASS"
+    }
+  ],
+  "upload_confirmed": true,
+  "checker_sha256": "474a0ef981fcdd19dd189933bf690b452587e46acf76fb59c1f78135912edac1",
+  "original_report_sha256": "1ecb6b8bb5aae580e9f9ac0f43be38eccca6e880844bfe422a1cfad5c3408b8a"
+}

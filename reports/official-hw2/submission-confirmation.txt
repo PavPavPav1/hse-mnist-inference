@@ -1,0 +1,101 @@
+Проверка ДЗ2. Результат будет отправлен в https://s3.twcstorage.ru/d572270e-6f16-487c-b6c3-65651a25091b/dz2result/
+Kubernetes context "kind-hw2-course-check"
+Namespace hw2-ea3917d563730007
+Проверка: deployment
+deployment PASS 2/2
+Проверка: service
+Pod hw2-dns-5c648df177: ожидание до 1m30s
+Pod hw2-dns-5c648df177: Pending ContainerCreating (0s)
+Pod hw2-dns-5c648df177: Succeeded (2s)
+service PASS 2/2
+Pod files-ff70f62b6c: ожидание до 2m0s
+Pod files-ff70f62b6c: Pending ContainerCreating (0s)
+Pod files-ff70f62b6c: Pending Completed (код 0) (2s)
+Pod files-ff70f62b6c: Succeeded (4s)
+Проверка: probes
+probes PASS 2/2
+Проверка: pvc
+Pod files-36a5e7b9bd: ожидание до 2m0s
+Pod files-36a5e7b9bd: Pending ContainerCreating (0s)
+Pod files-36a5e7b9bd: Succeeded (2s)
+pvc PASS 2/2
+Проверка: config
+config PASS 2/2
+Проверка: update
+update PASS 1/1
+Проверка: database
+database PASS 1/1
+Проверка: hpa
+hpa PASS 1/1
+{
+  "user": "pavelesipenok",
+  "index": "1",
+  "run": "24ac1af84b0b1a0e1e5e2d61",
+  "started": "2026-12-25T15:40:03.684036Z",
+  "score": 13,
+  "max": 13,
+  "stage": "finished",
+  "checks": [
+    {
+      "test": "deployment",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "service",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "probes",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "pvc",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "config",
+      "points": 2,
+      "max": 2,
+      "status": "PASS"
+    },
+    {
+      "test": "update",
+      "points": 1,
+      "max": 1,
+      "status": "PASS"
+    },
+    {
+      "test": "database",
+      "points": 1,
+      "max": 1,
+      "status": "PASS"
+    },
+    {
+      "test": "hpa",
+      "points": 1,
+      "max": 1,
+      "status": "PASS"
+    }
+  ]
+}
+ДЗ2 • pavelesipenok • попытка 1 • 2026-12-25T15:40:03Z
+PASS  2/2  Deployment, реплики и ресурсы
+PASS  2/2  Service, DNS и inference
+PASS  2/2  Пробы и восстановление реплик
+PASS  2/2  Загрузка и сохранность модели на PVC
+PASS  2/2  ConfigMap и смена имени модели
+PASS  1/1  Обновление и откат
+PASS  1/1  База признаков и Secret
+PASS  1/1  Масштабирование HPA
+Итого: 13 из 13 баллов
+Отчёт: hw2-24ac1af84b0b1a0e1e5e2d61.json
+Отправка отчёта в https://s3.twcstorage.ru/d572270e-6f16-487c-b6c3-65651a25091b/dz2result/pavelesipenok/1/24ac1af84b0b1a0e1e5e2d61/
+S3 подтвердил загрузку JSON и TXT
