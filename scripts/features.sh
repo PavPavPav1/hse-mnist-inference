@@ -6,4 +6,4 @@ kubectl -n "$namespace" apply -f k8s/features.yaml
 kubectl -n "$namespace" rollout status deployment/inference-features --timeout=180s
 kubectl -n "$namespace" rollout status deployment/inference --timeout=180s
 # Use the password from the Pod environment, without printing it.
-kubectl -n "$namespace" exec deployment/inference-features -- sh -c 'REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli SET mnist:demo:bias 0'
+kubectl -n "$namespace" exec deployment/inference-features -- sh -c 'REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli --user "$REDIS_USERNAME" SET mnist:demo:bias 0'

@@ -96,7 +96,7 @@ wait_ready()
 feature_body = json.loads(Path("examples/inference-features.json").read_text())
 probe = client + f"b={feature_body!r}\nprint(json.dumps(request('/v2/models/mnist/infer', b)['outputs']))"
 def features(value):
-    k("exec", "deployment/inference-features", "--", "sh", "-c", 'REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli SET mnist:demo:bias '+value)
+    k("exec", "deployment/inference-features", "--", "sh", "-c", 'REDISCLI_AUTH="$REDIS_PASSWORD" redis-cli --user "$REDIS_USERNAME" SET mnist:demo:bias '+value)
 features("0")
 zero = remote(probe)
 features("0.5")

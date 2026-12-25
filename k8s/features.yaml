@@ -25,7 +25,7 @@ spec:
       containers:
         - name: redis
           image: redis:7.4.2-alpine
-          command: [sh, -c, 'exec redis-server --requirepass "$REDIS_PASSWORD" --save "" --appendonly no']
+          command: [sh, -c, 'exec redis-server --save "" --appendonly no --user "default off" --user "$REDIS_USERNAME on >$REDIS_PASSWORD ~* +@all"']
           envFrom:
             - secretRef:
                 name: inference-db

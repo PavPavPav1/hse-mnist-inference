@@ -1,0 +1,33 @@
+name: Publish multiarchitecture homework images
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        version: ['1', '2']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and publish amd64 and arm64 variants
+        run: |
+          docker buildx build --platform linux/amd64,linux/arm64 --build-arg MODEL_VERSION=${{ matrix.version }} --label org.opencontainers.image.source=https://github.com/${{ github.repository }} --provenance=false -t ghcr.io/pavpavpav1/hse-mnist-inference:hw2-multi-v${{ matrix.version }} --push .
+      - name: Exercise published amd64 image
+        run: |
+          IMAGE=ghcr.io/pavpavpav1/hse-mnist-inference:hw2-multi-v${{ matrix.version }}
+          docker pull "$IMAGE"
+          docker run --rm -v "$PWD/tests:/app/tests:ro" "$IMAGE" python -m unittest discover -s tests -v
+          docker run -d --name mnist -p 127.0.0.1:8080:8080 "$IMAGE"
+          curl -fsS --retry 30 --retry-all-errors --retry-delay 1 http://localhost:8080/v2/health/ready
+          python3 verify.py http://localhost:8080 --requests 64 --clients 4

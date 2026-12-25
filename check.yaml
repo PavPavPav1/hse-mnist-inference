@@ -1,36 +1,48 @@
-# Machine-readable submission settings; no course schema was supplied.
-transport: http
-port: 8080
-model_name: mnist
-request_path: examples/inference.json
-inference_path: /v2/models/mnist/infer
-metadata_path: /v2/models/mnist
-manifests: k8s/
-extras:
-  load_test:
-    enabled: true
-    report: LOAD-TEST.md
-  rollout:
-    enabled: true
-    image_v1: ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v1@sha256:2d940e518676890353ed75fee5e9a13412886a295daf8e1c1675978c6e9664f9
-    image_v2: ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v2@sha256:8be523496c481e7f822ef86f90c745ab9024379e165c9a6d8b1c97fc5059f379
-    metadata_field: versions
-    expected_v1: '1'
-    expected_v2: '2'
-  hpa:
-    enabled: true
-    name: inference
-    min_replicas: 2
-    max_replicas: 3
-    cpu_utilization: 60
-  feature_database:
-    enabled: true
-    engine: redis
-    manifests: k8s/features.yaml
-    secret: inference-db
-    credential_keys: [REDIS_USERNAME, REDIS_PASSWORD]
-    host: inference-features
-    port: 6379
-    request_path: examples/inference-features.json
-    feature_key: mnist:demo:bias
-    values_to_compare: ['0', '0.5']
+# Course checker schema; JSON is valid YAML.
+{
+  "transport": "http",
+  "port": 8080,
+  "request": "examples/inference.json",
+  "container": "inference",
+  "updateImage": "ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v2@sha256:8be523496c481e7f822ef86f90c745ab9024379e165c9a6d8b1c97fc5059f379",
+  "hpa": true,
+  "db": {
+    "request": "examples/inference-features.json",
+    "deployment": "inference-features",
+    "container": "redis",
+    "keys": [
+      "REDIS_USERNAME",
+      "REDIS_PASSWORD"
+    ],
+    "mutate": [
+      "sh",
+      "-c",
+      "REDISCLI_AUTH=\"$REDIS_PASSWORD\" redis-cli --user \"$REDIS_USERNAME\" SET mnist:demo:bias 0.5"
+    ],
+    "output": "scores",
+    "before": [
+      -0.04485602676868439,
+      0.007791661191731691,
+      0.06810081750154495,
+      0.02999374084174633,
+      -0.1264096349477768,
+      0.14021874964237213,
+      -0.055284902453422546,
+      -0.04938381537795067,
+      0.08432205021381378,
+      -0.05454041436314583
+    ],
+    "after": [
+      -0.70167076587677,
+      -0.5836664438247681,
+      0.04804997891187668,
+      0.5506994724273682,
+      -1.2537280321121216,
+      1.1787972450256348,
+      0.838121771812439,
+      -1.5126709938049316,
+      0.9024307727813721,
+      0.24374817311763763
+    ]
+  }
+}
