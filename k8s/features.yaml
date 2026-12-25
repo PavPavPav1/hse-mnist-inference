@@ -25,7 +25,15 @@ spec:
       containers:
         - name: redis
           image: redis:7.4.2-alpine
-          command: [sh, -c, 'exec redis-server --save "" --appendonly no --user "default off" --user "$REDIS_USERNAME on >$REDIS_PASSWORD ~* +@all"']
+          command:
+            - sh
+            - -c
+            - |
+              umask 077
+              printf 'save ""\nappendonly no\n' > /tmp/inference-redis.conf
+              if [ "$REDIS_USERNAME" != default ]; then printf 'user default off\n' >> /tmp/inference-redis.conf; fi
+              printf 'user %s reset on >%s ~* +@all\n' "$REDIS_USERNAME" "$REDIS_PASSWORD" >> /tmp/inference-redis.conf
+              exec redis-server /tmp/inference-redis.conf
           envFrom:
             - secretRef:
                 name: inference-db

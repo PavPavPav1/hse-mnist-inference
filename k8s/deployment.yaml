@@ -33,7 +33,7 @@ spec:
         fsGroup: 65532
       containers:
         - name: inference
-          image: ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v1@sha256:2d940e518676890353ed75fee5e9a13412886a295daf8e1c1675978c6e9664f9
+          image: ghcr.io/pavpavpav1/hse-mnist-inference:hw2-multi-v1@sha256:04cd01d6b479ac763638d70e9d9117fe1e7527f27775d8344a5005a3fa792a83
           imagePullPolicy: IfNotPresent
           env:
             - name: REDIS_HOST

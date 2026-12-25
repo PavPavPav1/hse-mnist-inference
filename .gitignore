@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 .env
+
+hw2-*.json
+result.txt

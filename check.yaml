@@ -1,10 +1,10 @@
-# Course checker schema; JSON is valid YAML.
+# Official course checker configuration; exact FP32 references for linux/arm64.
 {
   "transport": "http",
   "port": 8080,
   "request": "examples/inference.json",
   "container": "inference",
-  "updateImage": "ghcr.io/pavpavpav1/hse-mnist-inference:hw2-v2@sha256:8be523496c481e7f822ef86f90c745ab9024379e165c9a6d8b1c97fc5059f379",
+  "updateImage": "ghcr.io/pavpavpav1/hse-mnist-inference:hw2-multi-v2@sha256:19a5b7f998704bb6926b831e7201f068d58ece7286ef390eb713880b0ad650d4",
   "hpa": true,
   "db": {
     "request": "examples/inference-features.json",
@@ -33,16 +33,16 @@
       -0.05454041436314583
     ],
     "after": [
-      -0.70167076587677,
+      -0.7016708254814148,
       -0.5836664438247681,
-      0.04804997891187668,
+      0.04804985225200653,
       0.5506994724273682,
-      -1.2537280321121216,
-      1.1787972450256348,
-      0.838121771812439,
+      -1.2537281513214111,
+      1.1787974834442139,
+      0.8381218910217285,
       -1.5126709938049316,
       0.9024307727813721,
-      0.24374817311763763
+      0.2437482327222824
     ]
   }
 }
